@@ -1,0 +1,319 @@
+/* Hand-lettered subset for the two script lines in the 2027/28 packages. */
+@font-face {
+  font-family: "Kerry Packages Script";
+  src: url("assets/packages-script.woff2") format("woff2");
+  font-display: swap;
+}
+
+#packages {
+  --gold: #73583f;
+  --rule: rgb(125 100 77 / 55%);
+  --paper: #faf7f2;
+  --script: "Kerry Packages Script", cursive;
+  --title-size: min(27.5vw, 6rem + 10vw, 14.5rem);
+  scroll-margin-top: 11rem;
+  text-align: center;
+  color: var(--gold);
+  font-family: "Montserrat", sans-serif;
+  border-top: 1px solid var(--rule);
+  background-image:
+    linear-gradient(rgb(255 255 255 / 14%), transparent 48%, rgb(255 252 247 / 50%) 89%, rgb(255 252 247 / 34%)),
+    url("../images/packages/sky.jpg");
+  background-size: 100% 100%, 100% 108%;
+  background-position: center, center 55%;
+  background-repeat: no-repeat;
+}
+
+.packages-heading {
+  padding: clamp(2rem, 3.3vw, 3.5rem) 1rem 0;
+}
+
+#packages-title {
+  font: 400 var(--title-size)/1 var(--script);
+  overflow-wrap: anywhere;
+  color: #161410;
+  -webkit-text-stroke: 0.35px;
+}
+
+.packages-year {
+  /* Tuck the date between the two descending g strokes. */
+  margin-top: -0.68em;
+  padding-left: 0.6em;
+  font-size: calc(var(--title-size) * 0.155);
+  line-height: 1.15;
+  font-weight: 700;
+  -webkit-text-stroke: 0.02em;
+}
+
+.packages-intro {
+  max-width: 46em;
+  margin: 0.85em auto 0;
+  color: #674c34;
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.packages-intro span {
+  white-space: nowrap;
+}
+
+.packages-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 82rem;
+  margin: clamp(2rem, 3vw, 3rem) auto 0;
+  padding-inline: 3vw;
+}
+
+.packages-grid article {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: clamp(1.25rem, 3vw, 2.75rem);
+}
+
+.packages-grid article + article::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto clamp(3rem, 4.5vw, 4rem) 0;
+  width: 1px;
+  background: var(--rule);
+}
+
+.packages-grid img {
+  width: 100%;
+  max-width: 19.5rem;
+  height: auto;
+  aspect-ratio: 7 / 10;
+  object-fit: cover;
+  object-position: 50% 76%;
+  border: 1px solid var(--rule);
+  border-radius: 22.5% / 15.75%;
+}
+
+.packages-grid h3,
+.package-hours {
+  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.packages-grid h3 {
+  margin-top: 0.7em;
+  font-size: min(2.45vw, 2.05rem);
+}
+
+.package-hours {
+  margin-top: 0.4em;
+  font-size: clamp(0.95rem, 1.6vw, 1.3rem);
+}
+
+.package-description {
+  max-width: 18em;
+  margin: 1.15em auto 1.5em;
+  color: #25221f;
+  font-size: clamp(0.9375rem, 1.25vw, 1.0625rem);
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.package-description p + p {
+  margin-top: 0.55em;
+}
+
+.package-price {
+  margin-top: auto;
+  font-size: clamp(2rem, 3.3vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  -webkit-text-stroke: 0.023em;
+}
+
+/* Line up the common details even when one introduction takes an extra line. */
+@media (min-width: 768px) {
+  @supports (grid-template-rows: subgrid) {
+    .packages-grid article,
+    .package-description {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: subgrid;
+      justify-items: center;
+    }
+
+    .packages-grid article {
+      grid-row: span 8;
+    }
+
+    .package-description {
+      grid-row: span 4;
+      width: 100%;
+      align-self: stretch;
+      align-items: center;
+    }
+
+    .package-description p {
+      width: 100%;
+    }
+  }
+}
+
+.packages-booking,
+.packages-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+}
+
+.packages-booking {
+  gap: 6vw;
+  padding: 2rem 1rem 2.75rem;
+}
+
+.packages-booking a {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  min-height: 3rem;
+  padding-right: 0.75rem;
+}
+
+.packages-booking a::after {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  border: solid currentColor;
+  border-width: 0 3px 3px 0;
+  transform: rotate(-45deg);
+  transition: translate 180ms ease;
+}
+
+.packages-booking a:hover::after {
+  translate: 0.3rem;
+}
+
+.packages-enquire {
+  font: 400 min(12vw, 7rem)/1 var(--script);
+  word-spacing: 0.16em;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  -webkit-text-stroke: 0.65px;
+}
+
+.packages-phone {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.packages-links {
+  background-color: var(--paper);
+  border-top: 1px solid var(--rule);
+  padding: 1rem;
+  font-size: clamp(0.875rem, 1.2vw, 1rem);
+  color: #32291f;
+}
+
+.packages-links a {
+  padding: 0.75rem 3vw;
+}
+
+.packages-links a + a {
+  border-left: 1px solid var(--rule);
+}
+
+.packages-links a:hover,
+.packages-phone:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+#packages a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  #packages {
+    scroll-margin-top: 9rem;
+    background-size: 100% 100%, auto 108%;
+  }
+
+  .packages-year {
+    margin-top: 0.22em;
+    padding-left: 0;
+    font-size: 1.5rem;
+  }
+
+  .packages-intro {
+    max-width: 31rem;
+    padding-inline: 0.25rem;
+  }
+
+  .packages-intro p + p {
+    margin-top: 0.55em;
+  }
+
+  .packages-grid {
+    grid-template-columns: 1fr;
+    max-width: 26rem;
+    padding-inline: 1.5rem;
+  }
+
+  .packages-grid article {
+    padding: 0;
+  }
+
+  .packages-grid article + article {
+    border-top: 1px solid var(--rule);
+    margin-top: 2rem;
+    padding-top: 2.5rem;
+  }
+
+  .packages-grid article + article::before {
+    display: none;
+  }
+
+  .packages-grid img {
+    max-width: min(75vw, 18rem);
+  }
+
+  .packages-grid h3 {
+    font-size: clamp(1.5rem, 6.6vw, 1.8rem);
+  }
+
+  .package-hours,
+  .package-description {
+    font-size: 1rem;
+  }
+
+  .packages-booking,
+  .packages-links {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .packages-booking {
+    padding: 1.5rem 0 2rem;
+  }
+
+  .packages-booking a {
+    gap: 0.875rem;
+    padding-inline: 0.5rem;
+  }
+
+  .packages-enquire {
+    font-size: min(18vw, 6rem);
+  }
+
+  .packages-links a {
+    padding-inline: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .packages-links a + a {
+    border-left: 0;
+  }
+}
