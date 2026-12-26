@@ -11,16 +11,18 @@
   --paper: #faf7f2;
   --script: "Kerry Packages Script", cursive;
   --title-size: min(27.5vw, 6rem + 10vw, 14.5rem);
-  scroll-margin-top: 11rem;
+  scroll-margin-top: var(--header-height);
   text-align: center;
   color: var(--gold);
   font-family: "Montserrat", sans-serif;
   border-top: 1px solid var(--rule);
+  /* Keep the cloud bank at the foot of both rows without stretching the photo. */
   background-image:
-    linear-gradient(rgb(255 255 255 / 14%), transparent 48%, rgb(255 252 247 / 50%) 89%, rgb(255 252 247 / 34%)),
+    linear-gradient(#b7d2e2, #e1ebef 51%, #f3f0ec calc(100% - 33rem),
+      rgb(255 252 247 / 65%) calc(100% - 17rem), rgb(255 252 247 / 20%)),
     url("../images/packages/sky.jpg");
-  background-size: 100% 100%, 100% 108%;
-  background-position: center, center 55%;
+  background-size: 100% 100%, max(100%, 66rem) auto;
+  background-position: center, center bottom;
   background-repeat: no-repeat;
 }
 
@@ -59,6 +61,16 @@
   white-space: nowrap;
 }
 
+.packages-details {
+  width: calc(100% - 2rem);
+  margin-top: 0;
+}
+
+.packages-details h3,
+.packages-shared {
+  display: none;
+}
+
 .packages-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -78,7 +90,7 @@
 .packages-grid article + article::before {
   content: "";
   position: absolute;
-  inset: 0 auto clamp(3rem, 4.5vw, 4rem) 0;
+  inset: 0 auto 1.5rem 0;
   width: 1px;
   background: var(--rule);
 }
@@ -124,30 +136,21 @@
   margin-top: 0.55em;
 }
 
-.package-price {
-  margin-top: auto;
-  font-size: clamp(2rem, 3.3vw, 3rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  -webkit-text-stroke: 0.023em;
-}
-
 /* Line up the common details even when one introduction takes an extra line. */
-@media (min-width: 768px) {
-  @supports (grid-template-rows: subgrid) {
-    .packages-grid article,
-    .package-description {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      grid-template-rows: subgrid;
-      justify-items: center;
-    }
+@supports (grid-template-rows: subgrid) {
+  .packages-grid article,
+  .package-description {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+    justify-items: center;
+  }
 
-    .packages-grid article {
-      grid-row: span 8;
-    }
+  .packages-grid article {
+    grid-row: span 7;
+  }
 
+  @media (min-width: 768px) {
     .package-description {
       grid-row: span 4;
       width: 100%;
@@ -237,56 +240,119 @@
 
 @media (max-width: 767px) {
   #packages {
-    scroll-margin-top: 9rem;
-    background-size: 100% 100%, auto 108%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .packages-heading {
+    padding-top: 1.25rem;
   }
 
   .packages-year {
-    margin-top: 0.22em;
+    margin-top: 0.05em;
     padding-left: 0;
-    font-size: 1.5rem;
+    font-size: 1.35rem;
   }
 
   .packages-intro {
     max-width: 31rem;
     padding-inline: 0.25rem;
+    font-size: clamp(0.9375rem, 2.8vw, 1rem);
+    line-height: 1.45;
   }
 
-  .packages-intro p + p {
-    margin-top: 0.55em;
+  .packages-intro > p + p {
+    margin-top: 0.35em;
+  }
+
+  /* Compare the three options first, then show shared details at full width. */
+  #packages > .packages-grid {
+    grid-row: 2;
   }
 
   .packages-grid {
-    grid-template-columns: 1fr;
-    max-width: 26rem;
-    padding-inline: 1.5rem;
+    margin: 1.25rem 0 0;
+    padding-inline: 1.6vw;
   }
 
   .packages-grid article {
-    padding: 0;
-  }
-
-  .packages-grid article + article {
-    border-top: 1px solid var(--rule);
-    margin-top: 2rem;
-    padding-top: 2.5rem;
+    grid-row: span 4;
+    padding-inline: 1.75vw;
+    overflow-wrap: anywhere;
   }
 
   .packages-grid article + article::before {
-    display: none;
+    bottom: 0;
   }
 
   .packages-grid img {
-    max-width: min(75vw, 18rem);
+    max-width: 11rem;
   }
 
   .packages-grid h3 {
-    font-size: clamp(1.5rem, 6.6vw, 1.8rem);
+    font-size: clamp(0.8125rem, 3.87vw, 1.15rem);
+    text-wrap: balance;
   }
 
-  .package-hours,
+  .packages-grid h3 span {
+    display: block;
+    margin-bottom: 0.2em;
+    font-size: 0.8em;
+    letter-spacing: 0.12em;
+  }
+
+  .package-hours {
+    font-size: clamp(0.75rem, 3.2vw, 0.95rem);
+  }
+
   .package-description {
+    display: block;
+    align-self: start;
+    width: 100%;
+    margin: 0.8em 0 0;
+    font: 600 clamp(1rem, 4.4vw, 1.16rem)/1.3 "Cormorant Garamond", serif;
+    letter-spacing: -0.014em;
+    hyphens: auto;
+    hyphenate-limit-chars: 10 4 4;
+  }
+
+  .package-description p + p {
+    display: none;
+  }
+
+  .packages-details {
+    width: 90%;
+    margin-top: 1.5rem;
+    padding: 1.25rem 0 0;
+    border-top: 1px solid var(--rule);
+    color: #25221f;
     font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  .packages-details h3,
+  .packages-shared {
+    display: block;
+  }
+
+  .packages-details h3 {
+    color: var(--gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .packages-details p {
+    margin-top: 0.65em;
+  }
+
+  .packages-details > p:last-child {
+    margin-top: 1.25rem;
+    color: var(--gold);
+    font-weight: 600;
+    font-size: 0.9375rem;
   }
 
   .packages-booking,
@@ -315,5 +381,152 @@
 
   .packages-links a + a {
     border-left: 0;
+  }
+}
+
+/* Use the same portrait columns for both rows of packages. */
+#team-packages {
+  scroll-margin-top: var(--header-height);
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  color: #25221f;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.team-heading,
+.team-inclusions {
+  width: calc(100% - 2rem);
+  max-width: 70rem;
+  margin-inline: auto;
+}
+
+#team-title,
+.team-inclusions h3 {
+  font: 400 clamp(2rem, 4.4vw, 3.15rem)/1.08 "Cormorant Garamond", serif;
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.team-heading p,
+.team-inclusions > p {
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+.team-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  color: var(--gold);
+}
+
+@media (min-width: 768px) {
+  .team-options {
+    /* Two thirds of the first row, including its proportional gutters. */
+    width: 66.6667%;
+    max-width: calc(82rem * 2 / 3);
+    padding-inline: 2vw;
+  }
+}
+
+.team-options article {
+  grid-row: span 6;
+}
+
+.team-options article:last-child img {
+  object-position: 50% 57%;
+}
+
+.team-options .package-description {
+  display: block;
+  grid-row: auto;
+  margin-bottom: 0.75em;
+  align-self: start;
+}
+
+.team-photos {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+.team-options a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.team-options a,
+.team-inclusions a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.team-options a:hover,
+.team-inclusions a:hover {
+  color: #25221f;
+}
+
+.team-inclusions {
+  margin-top: 1.5rem;
+  padding-block: clamp(1.5rem, 3vw, 2.5rem) 0.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.team-inclusions h3 {
+  font-size: clamp(1.875rem, 3vw, 2.5rem);
+}
+
+.team-inclusions dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin: 1.75rem auto;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.team-inclusions dt {
+  margin-bottom: 0.4rem;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.team-inclusions .team-availability {
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+@media (max-width: 767px) {
+  .team-options {
+    max-width: 32rem;
+    margin-inline: auto;
+    padding-inline: 3vw;
+  }
+
+  .team-options article {
+    padding-inline: 3vw;
+  }
+
+  .team-photos {
+    font-size: 0.875rem;
+  }
+
+  .team-inclusions {
+    width: 90%;
+    max-width: 31rem;
+  }
+
+  .team-inclusions dl {
+    grid-template-columns: 1fr;
+    text-align: left;
+    text-wrap: pretty;
   }
 }

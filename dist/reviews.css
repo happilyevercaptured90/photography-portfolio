@@ -1,0 +1,270 @@
+.reviews-showcase {
+  max-width: 74rem;
+  margin-inline: auto;
+  padding: calc(var(--header-height) + 2.5rem) clamp(1rem, 4vw, 3rem) 3rem;
+  text-align: center;
+}
+
+#reviews-heading {
+  margin: 0.75rem auto clamp(1.5rem, 3vw, 2.75rem);
+  font-size: clamp(2.125rem, 4vw, 3.375rem);
+  line-height: 1.07;
+  text-wrap: balance;
+}
+
+.review-stage {
+  display: grid;
+  align-items: stretch;
+  gap: 2rem;
+}
+
+.review-slide {
+  display: grid;
+  align-items: center;
+  background: rgb(255 253 250 / 88%);
+  box-shadow: 0 14px 45px rgb(44 62 80 / 9%);
+}
+
+/* Keep a steady height through transitions, even for longer quotations. */
+.has-carousel .review-slide {
+  grid-area: 1 / 1;
+  grid-template-rows: auto 1fr;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 500ms ease, visibility 500ms;
+}
+
+.has-carousel .review-slide.is-current {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* Frame a pair of photos from each collage. The full original is in the dialog. */
+.review-photos {
+  position: relative;
+  margin: 0.625rem;
+  aspect-ratio: 1.62;
+  overflow: hidden;
+}
+
+.has-carousel .review-photos {
+  cursor: zoom-in;
+}
+
+.review-photos img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.review-photos::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 4px;
+  background: #fffdfa;
+  transform: translateX(-50%);
+}
+
+.review-words {
+  display: none;
+  padding: 0.75rem 1.25rem 1rem;
+}
+
+.has-carousel .review-words {
+  display: block;
+}
+
+.has-carousel .review-message {
+  display: none;
+}
+
+.review-words::before {
+  content: "★★★★★";
+  display: block;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.26em;
+  padding-left: 0.26em;
+  color: #a47b46;
+}
+
+.review-words blockquote {
+  font: italic 400 clamp(1.5rem, 5vw, 1.875rem)/1.18 "Cormorant Garamond", serif;
+  text-wrap: balance;
+}
+
+.review-words button {
+  min-height: 44px;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  text-decoration: underline;
+  text-underline-offset: 0.45em;
+  text-decoration-color: #a47b46;
+}
+
+.review-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: 1.25rem auto 0;
+}
+
+.review-controls button,
+.review-dialog-header button {
+  display: grid;
+  place-items: center;
+  touch-action: manipulation;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(44 62 80 / 38%);
+  border-radius: 50%;
+  transition: background-color 180ms, color 180ms;
+}
+
+.review-controls svg,
+.review-dialog-header svg {
+  width: 1.375rem;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+}
+
+.review-count {
+  min-width: 5rem;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.review-controls [data-action="playback"] {
+  border-color: transparent;
+}
+
+.review-controls [data-action="playback"] svg {
+  width: 1.125rem;
+  stroke-width: 2;
+}
+
+.is-playing [data-action="playback"] svg:last-child,
+.review-controls:not(.is-playing) [data-action="playback"] svg:first-child {
+  display: none;
+}
+
+@media (hover: hover) {
+  .review-controls button:hover,
+  .review-dialog-header button:hover {
+    background: #2c3e50;
+    color: white;
+  }
+
+  .review-words button:hover {
+    color: var(--ink-blue);
+  }
+}
+
+html:has(#full-review[open]) {
+  overflow: hidden;
+}
+
+#full-review {
+  margin: auto;
+  width: min(54rem, 94%);
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: 0;
+  background: #fffdfa;
+  color: #2c3e50;
+  overscroll-behavior: contain;
+}
+
+#full-review::backdrop {
+  background: rgb(22 37 51 / 65%);
+}
+
+.review-dialog-header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.7rem 1.25rem;
+  background: inherit;
+  border-bottom: 1px solid #e6dfd6;
+}
+
+.review-dialog-body {
+  display: grid;
+  align-items: start;
+  padding: 1.25rem;
+  gap: 1.5rem;
+}
+
+.review-dialog-body img {
+  width: 100%;
+}
+
+.review-message {
+  text-align: left;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.review-slide .review-message {
+  padding: 1.5rem;
+}
+
+.review-message p + p {
+  margin-top: 1em;
+}
+
+@media (max-width: 47.99rem) {
+  .review-stage {
+    max-width: 33rem;
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 48rem) {
+  .review-slide {
+    grid-template-columns: 52% 48%;
+  }
+
+  .has-carousel .review-slide {
+    grid-template-rows: 1fr;
+  }
+
+  .review-photos {
+    margin: 1.125rem;
+  }
+
+  .review-words {
+    padding: 2rem clamp(1.5rem, 4vw, 3rem);
+  }
+
+  .review-words blockquote {
+    font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+  }
+
+  .review-dialog-body {
+    grid-template-columns: 40% 1fr;
+    padding: 1.75rem;
+    gap: 2rem;
+  }
+
+  .review-dialog-body img {
+    grid-area: 1 / 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .has-carousel .review-slide {
+    transition: none;
+  }
+}

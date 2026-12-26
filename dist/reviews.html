@@ -55,20 +55,24 @@
     .bg-blush { background-color: rgba(214,234,245,0.55) !important; }
     .bg-charcoal { background-color: rgba(44,62,80,0.88) !important; backdrop-filter: blur(4px); }
   </style>
+  <link rel="stylesheet" href="site.css" />
+  <link rel="stylesheet" href="reviews.css" />
+  <script defer src="reviews.js"></script>
 </head>
 
 <body class="bg-cream text-charcoal font-sans antialiased">
   <div id="cloud-bg"><img src="../images/IMG-20260324-WA0007.jpg" alt="" aria-hidden="true" id="cloud-img"></div>
 
   <!-- Navigation -->
-  <header class="fixed w-full top-0 z-50" x-data="{ scrolled: false, open: false }" @scroll.window="scrolled = (window.pageYOffset > 50)">
-    <nav class="transition-all duration-500 px-6 md:px-12 lg:px-20" :class="scrolled ? 'py-4 shadow-sm' : 'bg-transparent py-6'" :style="scrolled ? 'background: rgba(239,246,251,0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);' : ''">
+  <header class="fixed w-full top-0 z-50" x-data="{ scrolled: false, open: false }" @scroll.window="scrolled = (window.pageYOffset > 50)"
+          @keydown.escape.window="if (open) { open = false; $refs.toggle.focus() }" @click.outside="open = false">
+    <nav aria-label="Main" class="site-nav transition-colors duration-300" :class="scrolled ? 'py-4 shadow-sm' : 'bg-transparent py-6'" :style="scrolled ? 'background: rgba(239,246,251,0.96); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);' : ''">
       <div class="max-w-7xl mx-auto flex items-center justify-between">
         <a href="../index.html" class="group">
-          <img src="../images/happily_ever_captured_transparent_v2.png" alt="Happily Ever Captured" class="h-28 md:h-36 w-auto">
+          <img src="../images/happily_ever_captured_transparent_v2.png" alt="Happily Ever Captured" class="site-logo">
         </a>
 
-        <ul class="hidden md:flex items-center space-x-8">
+        <ul class="site-links">
           <li>
             <a href="../index.html#portfolio" class="text-sm tracking-widest uppercase hover:text-sage transition-colors relative group">
               Portfolio
@@ -100,7 +104,8 @@
           </li>
         </ul>
 
-        <button @click="open = !open" class="md:hidden p-2">
+        <button type="button" class="menu-toggle" x-ref="toggle" @click="open = !open"
+                aria-label="Navigation menu" :aria-expanded="open" aria-controls="site-menu">
           <div class="w-6 h-5 relative flex flex-col justify-between">
             <span class="w-full h-0.5 bg-charcoal transition-all" :class="open ? 'rotate-45 translate-y-2' : ''"></span>
             <span class="w-full h-0.5 bg-charcoal transition-all" :class="open ? 'opacity-0' : ''"></span>
@@ -109,8 +114,8 @@
         </button>
       </div>
 
-      <div x-show="open" x-cloak class="md:hidden absolute top-full left-0 w-full shadow-lg" style="background: rgba(239,246,251,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
-        <ul class="flex flex-col items-center py-8 space-y-6">
+      <div id="site-menu" x-show="open" x-cloak class="absolute top-full left-0 w-full shadow-lg" style="background: rgba(239,246,251,0.97); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);">
+        <ul class="flex flex-col items-center py-4">
           <li><a href="../index.html#portfolio" @click="open = false" class="text-sm tracking-widest uppercase">Portfolio</a></li>
           <li><a href="../index.html#packages" @click="open = false" class="text-sm tracking-widest uppercase">Packages</a></li>
           <li><a href="about_me.html" class="text-sm tracking-widest uppercase">About</a></li>
@@ -121,39 +126,196 @@
     </nav>
   </header>
 
-  <!-- Spacer replacing As Seen In (matches about/contact top offset) -->
-  <section aria-hidden="true" class="invisible bg-white/70 border-b border-black/10 pt-28 md:pt-36">
-    <div class="max-w-7xl mx-auto px-6 py-2 text-center">
-      <p class="text-[10px] uppercase tracking-widest text-gray-600 leading-none">As Seen In</p>
-      <p class="text-xs leading-snug">Tie the Knot Scotland &nbsp;•&nbsp; <span class="italic">To Have &amp; To Hold Magazine</span></p>
+  <section class="reviews-showcase" aria-labelledby="reviews-heading">
+    <p class="text-sm tracking-[0.3em] uppercase text-sage">In Their Own Words</p>
+    <h1 id="reviews-heading" class="font-serif">Straight from the <em>couples themselves</em></h1>
+
+    <div class="review-stage">
+      <article class="review-slide">
+        <div class="review-photos">
+          <img src="../images/reviews/sunset.jpg" width="1290" height="2293"
+               alt="Newlyweds on the beach and a bridal portrait at sunset">
+        </div>
+        <div class="review-words">
+          <blockquote>“Kerry went over &amp; above to ensure every part of our special day was captured!”</blockquote>
+          <button type="button" aria-haspopup="dialog">Read full review</button>
+        </div>
+        <div class="review-message">
+          <p>⭐Kerry was amazing from start to finish⭐</p>
+          <p>Kerry went over &amp; above to ensure every part of our special day was captured! From arriving at the venue early to capture the setting &amp; decor to coming out to our AirBnB to get Bridal morning content before our big day had even started🤩</p>
+          <p>Our content was with us by 9:30am the morning after our wedding &amp; just kept on coming with additional reels being added to our folders over a week later😍</p>
+          <p>I would recommend Kerry to anyone looking for content to be captured in the most stunning, personal &amp; special way✨💒🥰Xxx</p>
+        </div>
+      </article>
+
+      <article class="review-slide">
+        <div class="review-photos">
+          <img src="../images/reviews/vintage-car.jpg" width="1290" height="2293" loading="lazy" style="object-position: 50% 3%"
+               alt="A confetti exit and the couple beside a vintage red car">
+        </div>
+        <div class="review-words">
+          <blockquote>“5 stars truly isn’t enough for this service!”</blockquote>
+          <button type="button" aria-haspopup="dialog">Read full review</button>
+        </div>
+        <div class="review-message">
+          <p>I honestly couldn’t recommend Kerry enough! We worked with her through our venue and although we didn’t have a content creator on our wedding list, I now realise how incredible they are and would recommend it to anyone getting married! From the get-go of the wedding day Kerry was so sweet and just done her thing, she captured all the intimate and fun moments in between photos, we received our teaser/reel by the next day which was lovely to be able to view and post. Later, we got sent loads of content which was so exciting to go through🥰. 5 stars truly isn’t enough for this service!</p>
+        </div>
+      </article>
+
+      <article class="review-slide">
+        <div class="review-photos">
+          <img src="../images/reviews/garden.jpg" width="1320" height="2346" loading="lazy"
+               alt="The bride getting ready and a floral wedding welcome sign">
+        </div>
+        <div class="review-words">
+          <blockquote>“She made our day so so special, capturing all the big moments and all the little behind the scenes as well.”</blockquote>
+          <button type="button" aria-haspopup="dialog">Read full review</button>
+        </div>
+        <div class="review-message">
+          <p>We had kerry capture our special day and honestly couldn’t thank her and recommend her enough! She made our day so so special, capturing all the big moments and all the little behind the scenes as well. She even offered to bring her camera and capture some proper photos for us as well which was amazing we have so many photos and videos to look back on now!</p>
+        </div>
+      </article>
+
+      <article class="review-slide">
+        <div class="review-photos">
+          <img src="../images/reviews/fountain.jpg" width="1290" height="2293" loading="lazy" style="object-position: bottom"
+               alt="A couple in the courtyard and kissing beneath the bride’s windswept veil">
+        </div>
+        <div class="review-words">
+          <blockquote>“Kerry was an absolute asset on our wedding day”</blockquote>
+          <button type="button" aria-haspopup="dialog">Read full review</button>
+        </div>
+        <div class="review-message">
+          <p>Kerry was an absolute asset on our wedding day, she captured so many precious shots and memories we will have to look back on for years to come.  Kerry is also one of the most friendliest girls I've meet, so patient &amp; thoughtful and we all felt really relaxed around her. Content was sent over early the morning after our wedding which was great, the reels were amazing for sharing on socials, myself &amp; my husband cried watching all of them ☺️ Thank you again Kerry for your time and attending our big day, you really did go above &amp; beyond. 100% recommendation.</p>
+          <p>Love from<br>Mr &amp; Mrs Stewart xx</p>
+        </div>
+      </article>
+
+      <article class="review-slide">
+        <div class="review-photos">
+          <img src="../images/reviews/bouquet.jpg" width="1290" height="2293" loading="lazy" style="object-position: 50% 100%"
+               alt="Newlyweds kissing outside the stone venue and their colourful outdoor ceremony">
+        </div>
+        <div class="review-words">
+          <blockquote>“Thank you so much, I'm still looking through all of these time and time again.”</blockquote>
+          <button type="button" aria-haspopup="dialog">Read full review</button>
+        </div>
+        <div class="review-message">
+          <p>We cannot begin to thank Happily Ever Captured enough for being a content creator on our wedding day.</p>
+          <p>Kerry is such a beautiful kind person and she absolutely just fitted into our day perfectly even getting us shots just before the girls and I walked down the aisle!</p>
+          <p>She went and above and beyond to capture the little moments perfectly and to have a million pictures and videos to go through the next day was amazing in our little wedding bubble.</p>
+          <p>Thank you so much, I'm still looking through all of these time and time again.</p>
+          <p>From the McNabs,</p>
+          <p>Thank you 💙</p>
+        </div>
+      </article>
+
+      <article class="review-slide">
+        <div class="review-photos">
+          <img src="../images/reviews/swing.jpg" width="1290" height="2293" loading="lazy" style="object-position: 50% 5%"
+               alt="The couple at a gazebo and on a garden swing">
+        </div>
+        <div class="review-words">
+          <blockquote>“Her enthusiasm, creativity and genuine passion really shine through in everything she does.”</blockquote>
+          <button type="button" aria-haspopup="dialog">Read full review</button>
+        </div>
+        <div class="review-message">
+          <p>I honestly can’t praise Kerry enough! She was absolutely amazing from start to finish. Nothing felt like too much trouble, and she always goes above and beyond to make sure everything is just right. Her enthusiasm, creativity and genuine passion really shine through in everything she does. It’s clear how much pride she takes in her work, and it’s made such a difference to our experience. Kerry is such a lovely person to deal with, guests commented on how nice she was, and we felt incredibly lucky to have had her support. I wouldn’t hesitate to recommend her to anyone ❤️</p>
+        </div>
+      </article>
+
+      <article class="review-slide">
+        <div class="review-photos">
+          <img src="../images/reviews/confetti.jpg" width="1290" height="2293" loading="lazy" style="object-position: 50% 95%"
+               alt="Newlyweds on the stone steps and in the garden">
+        </div>
+        <div class="review-words">
+          <blockquote>“She captured such special moments and the content is unbelievable.”</blockquote>
+          <button type="button" aria-haspopup="dialog">Read full review</button>
+        </div>
+        <div class="review-message">
+          <p>Where do we even start.... From our first conversation Kerry she was amazing, Kerry took time to understand what our day looked like, what type of content we wanted and genuinely cared. Kerry’s communication is fantastic and she has went above and beyond for us. On the day Kerry was there supporting us from first thing in the morning to all of us being on the dance floor. She captured such special moments and the content is unbelievable. Kerry’s skills are unmatched and she is an organised queen. Kerry had all our content ready the night of our wedding and being able to look at this the next day was so special. The reels were so emotional to watch and we can’t thank Kerry enough for everything she has done for us. We highly recommend if you are looking for a content creator for your special day.</p>
+        </div>
+      </article>
+
+      <article class="review-slide">
+        <div class="review-photos">
+          <img src="../images/review1.jpeg" width="1152" height="2048" loading="lazy" style="object-position: 50% 77%"
+               alt="The couple sharing a kiss and a walk beneath pink blossom">
+        </div>
+        <div class="review-words">
+          <blockquote>“She captured all of the special moments so naturally, giving us memories we’ll treasure forever.”</blockquote>
+          <button type="button" aria-haspopup="dialog">Read full review</button>
+        </div>
+        <div class="review-message">
+          <p>I honestly couldn’t recommend Kerry enough! We had a private UK ceremony before our big wedding abroad, and one of the best decisions we made was having Kerry there to capture our day.</p>
+          <p>She captured all of the special moments so naturally, giving us memories we’ll treasure forever. The content was amazing, and we received it so quickly that we were able to spend the very next day reliving every moment together, which made it even more special.</p>
+          <p>If you’re thinking about booking a content creator for your wedding, do it, and make it Kerry! She was professional, friendly, and captured everything perfectly. Thank you so much for giving us memories we’ll cherish forever.</p>
+        </div>
+      </article>
+
+      <article class="review-slide">
+        <div class="review-photos">
+          <img src="../images/review2.jpeg" width="1152" height="2048" loading="lazy" style="object-position: 50% 1%"
+               alt="The wedding rings and the groom standing by the staircase">
+        </div>
+        <div class="review-words">
+          <blockquote>“The reels were absolutely incredible and let us relive the day all over again.”</blockquote>
+          <button type="button" aria-haspopup="dialog">Read full review</button>
+        </div>
+        <div class="review-message">
+          <p>If you ever need a reason to get the groom’s prep captured, just look at some of these stills! 🤍</p>
+          <p>Kerry was outstanding from start to finish. She gave great guidance throughout the morning and captured moments we’ll cherish forever. The reels were absolutely incredible and let us relive the day all over again.</p>
+          <p>Such amazing work, I couldn’t recommend her enough if you’re looking for a wedding content creator!</p>
+        </div>
+      </article>
+
+      <article class="review-slide">
+        <div class="review-photos">
+          <img src="../images/review3.jpeg" width="1164" height="2048" loading="lazy"
+               alt="A newly married couple and the bride with her bridesmaids">
+        </div>
+        <div class="review-words">
+          <blockquote>“I had pictures, videos and reels all available the day after my wedding which was so amazing!”</blockquote>
+          <button type="button" aria-haspopup="dialog">Read full review</button>
+        </div>
+        <div class="review-message">
+          <p>Couldn’t recommend Kerry more she was amazing from start to finish &amp; the quality of the content she captured blew me away. I had pictures, videos and reels all available the day after my wedding which was so amazing!</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="review-controls" hidden>
+      <button type="button" data-action="previous" aria-label="Previous review">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+      </button>
+      <span class="review-count" aria-atomic="true"></span>
+      <button type="button" data-action="next" aria-label="Next review">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+      </button>
+      <button type="button" data-action="playback" aria-label="Pause slideshow">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 5l11 7-11 7Z"/></svg>
+      </button>
     </div>
   </section>
 
-  <!-- Review Images Grid -->
-  <section class="pt-12 pb-16 md:pt-16 md:pb-20">
-    <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
-      <div class="text-center mb-12">
-        <p class="text-sm tracking-[0.3em] uppercase text-sage mb-4">In Their Own Words</p>
-        <h2 class="font-serif text-3xl md:text-4xl font-light">Straight from the <span class="italic">couples themselves</span></h2>
-      </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-        <div class="aspect-[3/4] overflow-hidden">
-          <img src="../images/review1.jpeg" alt="Couple review" class="w-full h-full object-cover img-hover">
-        </div>
-        <div class="aspect-[3/4] overflow-hidden">
-          <img src="../images/review2.jpeg" alt="Couple review" class="w-full h-full object-cover img-hover">
-        </div>
-        <div class="aspect-[3/4] overflow-hidden">
-          <img src="../images/review3.jpeg" alt="Couple review" class="w-full h-full object-cover img-hover">
-        </div>
-      </div>
+  <dialog id="full-review" aria-labelledby="full-review-title">
+    <div class="review-dialog-header">
+      <h2 id="full-review-title" class="font-serif text-2xl">In their own words</h2>
+      <form method="dialog">
+        <button aria-label="Close review" autofocus>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg>
+        </button>
+      </form>
     </div>
-  </section>
+    <div class="review-dialog-body"></div>
+  </dialog>
 
   <!-- Google Review CTA -->
-  <section class="pb-24 md:pb-32">
+  <section class="pb-12 md:pb-16">
     <div class="max-w-4xl mx-auto px-6 md:px-12 lg:px-20">
-      <div class="bg-white p-8 md:p-12 text-center">
+      <div class="bg-white px-4 py-8 md:p-12 text-center">
         <div class="flex justify-center gap-1 mb-4">
           <svg class="w-7 h-7 text-sage" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.363 1.118l1.287 3.958c.299.921-.755 1.688-1.539 1.118l-3.367-2.447a1 1 0 00-1.176 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.958a1 1 0 00-.363-1.118L2.062 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 00.95-.69l1.286-3.958z"/></svg>
           <svg class="w-7 h-7 text-sage" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.363 1.118l1.287 3.958c.299.921-.755 1.688-1.539 1.118l-3.367-2.447a1 1 0 00-1.176 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.958a1 1 0 00-.363-1.118L2.062 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 00.95-.69l1.286-3.958z"/></svg>
@@ -162,25 +324,25 @@
           <svg class="w-7 h-7 text-sage" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.958a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.363 1.118l1.287 3.958c.299.921-.755 1.688-1.539 1.118l-3.367-2.447a1 1 0 00-1.176 0l-3.367 2.447c-.784.57-1.838-.197-1.539-1.118l1.287-3.958a1 1 0 00-.363-1.118L2.062 9.385c-.783-.57-.38-1.81.588-1.81h4.163a1 1 0 00.95-.69l1.286-3.958z"/></svg>
         </div>
         <h2 class="font-serif text-2xl md:text-3xl font-light mb-3">See our reviews on Google</h2>
-        <p class="text-charcoal/70 font-light mb-6 max-w-xl mx-auto">Every review here is from a real couple I've worked with. Head over to Google to read more, or leave one of your own if we've worked together.</p>
-        <a href="https://www.google.co.uk/search?sca_esv=8371335fcf8fca6e&hl=en-GB&sxsrf=APpeQnvgIYy0lpsUaN3caqd2GInMcAd-Jw:1784733483640&si=APenkKm7iecQ4G6P-TsbSMFKIQtv3EFIqRAFw-i8uEbk55Z-_-wkKCkHd-obJqGQqJwEjdVl_sLpXfeU_gCv-DhRZCct1A1MsRXpRz5f9Y6dSHOGYq1rgFVdpEw7eEUU2yiSb0xtisNXttdvzUXbXqRIbujPC-iqTQ%3D%3D&q=Happily+Ever+Captured+%7C+Kerry+Reviews&sa=X&ved=2ahUKEwi6kb2qyuaVAxVVV0EAHZdeO-MQ0bkNegQIIRAF&biw=1912&bih=914&dpr=1"
+        <p class="text-charcoal/90 mb-6 max-w-xl mx-auto">Every review here is from a real couple I've worked with. Head over to Google to read more, or leave one of your own if we've worked together.</p>
+        <a href="https://www.google.com/maps/place//data=!4m4!3m3!1s0x89fb2b35f38324e1:0x5f701b9187bc5a5b!9m1!1b1"
            target="_blank" rel="noopener"
-           class="inline-flex items-center gap-3 text-sm tracking-widest uppercase bg-charcoal text-cream px-8 py-4 hover:bg-sage transition-colors">
+           class="inline-flex items-center justify-center gap-3 text-xs sm:text-sm tracking-wider uppercase bg-charcoal text-cream px-4 sm:px-8 py-4 hover:bg-sage transition-colors">
           <svg class="w-5 h-5" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12s5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24s8.955,20,20,20s20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
-          Read &amp; Leave a Google Review
+          Read &amp; leave a review
         </a>
       </div>
     </div>
   </section>
 
   <!-- CTA -->
-  <section class="pb-24 md:pb-32">
+  <section class="pb-16 md:pb-24">
     <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
-      <div class="bg-charcoal text-cream text-center p-12 md:p-16">
-        <p class="text-sm tracking-[0.3em] uppercase text-sage mb-4">Your Turn</p>
-        <h2 class="font-serif text-3xl md:text-4xl font-light mb-6">Ready to add <span class="italic text-sage">your story?</span></h2>
-        <p class="text-cream/70 font-light mb-8 max-w-xl mx-auto">Get in touch to discuss your wedding day and let's create some memories worth reviewing.</p>
-        <a href="contact.html" class="inline-block text-sm tracking-widest uppercase bg-sage text-charcoal px-8 py-4 hover:bg-cream transition-colors">Get in Touch</a>
+      <div class="bg-charcoal text-cream text-center px-5 py-10 md:p-16">
+        <p class="text-sm tracking-[0.3em] uppercase text-blush mb-4">Your Turn</p>
+        <h2 class="font-serif text-3xl md:text-4xl text-balance mb-6">Ready to add <span class="italic text-blush">your story?</span></h2>
+        <p class="mb-8 max-w-xl mx-auto">Get in touch to discuss your wedding day and let's create some memories worth reviewing.</p>
+        <a href="contact.html" class="inline-block text-sm tracking-widest uppercase bg-blush text-charcoal px-6 py-4 hover:bg-cream transition-colors">Get in Touch</a>
       </div>
     </div>
   </section>
@@ -211,14 +373,14 @@
         <div>
           <h4 class="text-sm tracking-widest uppercase mb-4">Connect</h4>
           <div class="flex gap-4 mb-4">
-            <a href="https://www.instagram.com/happilyever.captured" target="_blank" rel="noopener" class="w-10 h-10 border border-cream/30 flex items-center justify-center hover:border-sage hover:text-sage transition-colors">
+            <a href="https://www.instagram.com/happilyever.captured" target="_blank" rel="noopener" aria-label="Instagram" class="w-10 h-10 border border-cream/30 flex items-center justify-center hover:border-sage hover:text-sage transition-colors">
               <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
               </svg>
             </a>
           </div>
           <p class="text-cream/60 text-sm">
-            <a href="mailto:happilyever.captured@outlook.com" class="hover:text-sage transition-colors">happilyever.captured@outlook.com</a>
+            <a href="mailto:happilyever.captured@outlook.com" class="hover:text-sage transition-colors">happilyever.captured@<wbr>outlook.com</a>
           </p>
         </div>
       </div>
