@@ -125,7 +125,7 @@
 
 .package-description {
   max-width: 18em;
-  margin: 1.15em auto 1.5em;
+  margin: 1.15em auto 0.35em;
   color: #25221f;
   font-size: clamp(0.9375rem, 1.25vw, 1.0625rem);
   line-height: 1.55;
@@ -147,7 +147,7 @@
   }
 
   .packages-grid article {
-    grid-row: span 7;
+    grid-row: span 8;
   }
 
   @media (min-width: 768px) {
@@ -276,7 +276,7 @@
   }
 
   .packages-grid article {
-    grid-row: span 4;
+    grid-row: span 5;
     padding-inline: 1.75vw;
     overflow-wrap: anywhere;
   }
@@ -447,25 +447,27 @@
   font-weight: 600;
 }
 
-.team-options a {
+.packages-grid a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: min(100%, 8rem);
   min-height: 44px;
-  padding-inline: 0.75rem;
+  margin-top: auto;
   font-size: 0.8125rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.team-options a,
+.packages-grid a,
 .team-inclusions a {
   color: var(--gold);
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
 
-.team-options a:hover,
+.packages-grid a:hover,
 .team-inclusions a:hover {
   color: #25221f;
 }
