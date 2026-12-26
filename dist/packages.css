@@ -434,7 +434,7 @@
 }
 
 .team-options article {
-  grid-row: span 6;
+  grid-row: span 5;
 }
 
 .team-options article:last-child img {
@@ -444,13 +444,7 @@
 .team-options .package-description {
   display: block;
   grid-row: auto;
-  margin-bottom: 0.75em;
   align-self: start;
-}
-
-.team-photos {
-  margin-top: auto;
-  font-weight: 600;
 }
 
 .packages-grid a {
@@ -521,10 +515,6 @@
 
   .team-options article {
     padding-inline: 3vw;
-  }
-
-  .team-photos {
-    font-size: 0.875rem;
   }
 
   .team-inclusions {
