@@ -135,21 +135,20 @@
   </section>
 
   <!-- Intro Section -->
-  <section id="intro" class="py-24 md:py-32 bg-blush">
+  <section id="intro" class="py-16 md:py-24 bg-blush">
     <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-20">
-      <div class="grid md:grid-cols-2 gap-16 items-center">
-        <div class="relative">
-          <div class="aspect-[4/5] overflow-hidden">
-            <img src="images/kerry_portrait_new_smaller.jpg" alt="Kerry Percy - Wedding Content Creator" class="w-full h-full object-cover img-hover">
-          </div>
-          <div class="absolute -bottom-6 -right-6 md:-bottom-10 md:-right-10 bg-sage text-cream p-6 md:p-8">
+      <div class="intro-layout">
+        <div class="intro-portrait relative">
+          <img src="images/kerry-percy-awards.jpg" width="1290" height="1648" loading="lazy"
+               alt="Kerry Percy in a pale blue suit at her Happily Ever Captured wedding stand">
+          <div class="absolute -bottom-6 -right-6 md:-bottom-10 md:-right-10 bg-[var(--ink-blue)] text-cream p-6 md:p-8">
             <p class="font-serif text-4xl md:text-5xl font-light">24hr</p>
             <p class="text-xs tracking-widest uppercase mt-1">Delivery</p>
           </div>
         </div>
-        <div>
+        <div class="intro-bio">
           <p class="text-sm tracking-[0.3em] uppercase text-sage mb-4">Hello, I'm Kerry</p>
-          <h2 class="font-serif text-4xl md:text-5xl font-light mb-6">Your wedding day,<br><span class="italic">through my lens</span></h2>
+          <h2 class="font-serif text-4xl md:text-[min(5.25vw,3rem)] md:leading-none font-light mb-6">Your wedding day,<br><span class="italic">through my lens</span></h2>
           <div class="space-y-4 text-charcoal/90 leading-relaxed">
             <p>I'm a fully insured wedding content creator based in Glasgow. I'll capture candid, behind-the-scenes moments of your dream day and deliver them to you just 24 hours later.</p>
             <p>All content will be ready to view in a gallery, alongside some beautiful reels which can be shared with your loved ones or posted to your socials - however you please.</p>
@@ -159,6 +158,24 @@
             <svg class="w-4 h-4 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
           </a>
         </div>
+        <aside class="intro-awards" aria-label="Awards and recognition">
+          <a href="images/awards/confetti-2027-finalist.jpg" data-fancybox="awards">
+            <img src="images/awards/confetti-2027-finalist.jpg" width="724" height="1024" loading="lazy" alt="">
+            <span>
+              <strong>Scottish Confetti Wedding Awards 2027</strong>
+              Finalist · Best Wedding Content Creator
+              <span class="sr-only">View certificate</span>
+            </span>
+          </a>
+          <a href="images/awards/uk-small-business-2026.jpg" data-fancybox="awards">
+            <img src="images/awards/uk-small-business-2026.jpg" width="1290" height="1798" loading="lazy" alt="">
+            <span>
+              <strong>UK Small Business Awards 2026</strong>
+              Highly Recommended Winner · Best Small Business
+              <span class="sr-only">View certificate</span>
+            </span>
+          </a>
+        </aside>
       </div>
     </div>
   </section>
@@ -399,10 +416,40 @@
     <!-- Joint packages with Pam & Dan Creations -->
     <section id="team-packages" aria-labelledby="team-title">
       <div class="team-heading">
-        <h2 id="team-title">Looking for a photographer <em>and a videographer too?</em></h2>
-        <p>I’ve teamed up with <strong>Pam &amp; Dan Creations</strong> to bring you the ultimate wedding package for 2027/28. They’ll tell your story through timeless photographs and cinematic film. I’ll capture the behind-the-scenes moments you’ll love reliving the next morning.</p>
-        <p class="team-tagline">Three creative talents, <em>one shared vision.</em></p>
+        <div class="team-brands">
+          <!-- Frame the original wordmark and portraits from the shared campaign artwork. -->
+          <svg viewBox="166 73 680 186" role="img" aria-label="Pam &amp; Dan Creations">
+            <image href="images/packages/pam-dan-collaboration.jpg" width="1012" height="1350"/>
+          </svg>
+          <span aria-hidden="true">×</span>
+          <img src="images/happily_ever_captured_transparent_v2.png" width="1194" height="451" alt="Happily Ever Captured">
+        </div>
+        <h2 id="team-title">Your wedding day. The whole story. <em>All the feels.</em></h2>
+        <p>Three ways to relive it. <span>One brilliant team.</span></p>
       </div>
+
+      <div class="team-services">
+        <figure>
+          <svg viewBox="36 591 294 392" role="img" aria-label="Newlyweds in sunglasses by a dressing room mirror">
+            <image href="images/packages/pam-dan-collaboration.jpg" width="1012" height="1350"/>
+          </svg>
+          <figcaption><strong>Photo</strong> Your favourite people, exactly as they were.</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="359 588 294 392" role="img" aria-label="A couple kissing between stone columns outside a church">
+            <image href="images/packages/pam-dan-collaboration.jpg" width="1012" height="1350"/>
+          </svg>
+          <figcaption><strong>Video</strong> Your wedding day, brought back to life.</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="681 588 294 392" role="img" aria-label="A bride and groom beside their red wedding car">
+            <image href="images/packages/pam-dan-collaboration.jpg" width="1012" height="1350"/>
+          </svg>
+          <figcaption><strong>Content</strong> Your raw moments, ready for the camera roll.</figcaption>
+        </figure>
+      </div>
+
+      <p class="team-intro">I’ve teamed up with <strong>Pam &amp; Dan Creations</strong> for 2027/28. Whichever package you choose, they’ll be your photographer and videographer, and I’ll capture the moments behind the scenes.</p>
 
       <div class="packages-grid team-options">
         <article aria-labelledby="package-promise">
@@ -426,7 +473,7 @@
 
       <div class="team-inclusions">
         <h3>Included in <em>both packages</em></h3>
-        <p>You’ll have a photographer and a videographer from Pam &amp; Dan Creations, with me as your wedding content creator. Together, we’ll capture your venue, guest arrivals, the full ceremony and speeches. We’ll also photograph and film a portrait session for the two of you.</p>
+        <p>Together, we’ll capture your venue, guest arrivals, the full ceremony and speeches. We’ll also photograph and film a portrait session for the two of you.</p>
         <dl>
           <div>
             <dt>Photography</dt>
@@ -602,7 +649,7 @@
 
   <script>
     document.getElementById('current-year').textContent = new Date().getFullYear();
-    Fancybox.bind('[data-fancybox="gallery"]', { Thumbs: false });
+    Fancybox.bind('[data-fancybox="gallery"], [data-fancybox="awards"]', { Thumbs: false });
     const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.style.animationPlayState = 'running'; observer.unobserve(entry.target); } }); }, { threshold: 0.1 });
     document.querySelectorAll('.gallery-item').forEach(item => { item.style.animationPlayState = 'paused'; observer.observe(item); });
   </script>
